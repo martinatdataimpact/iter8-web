@@ -61,7 +61,7 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
   scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .pages a { scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: var(--ink-muted); font: 400 13px/18px var(--font-sans); }
 .pages img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 1132; border: var(--line-hair) solid var(--line); border-radius: var(--radius-sm); background: var(--surface-paper);
-  transition: border-color var(--duration-fast) ease; }
+  transition: border-color var(--duration-fast) cubic-bezier(.2,.7,.2,1); }
 .pages a:hover img { border-color: var(--line-strong); }
 .pages a:hover { color: var(--ink); }
 .pages a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
@@ -103,11 +103,14 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 @media (max-width: 600px) {
   .wrap { padding: 0 var(--space-4); }
   .sec { padding: var(--space-7) 0; }
-  .lead__title { font-size: 40px; }
+  .lead__title { font-size: clamp(32px, 9.5vw, 40px); overflow-wrap: break-word; }
   .lead__ingress { font-size: 18px; line-height: 28px; }
   .kpis .i8-kpi__value { font-size: 34px; line-height: 38px; }
   .kpis .i8-kpi { padding: var(--space-3) var(--space-4); }
   .pages { grid-auto-columns: 160px; }
+  .cmp { font-size: 14px; line-height: 20px; }
+  .cmp th, .cmp td { padding: 8px 8px 8px 0; }
+  .cmp tbody th { padding-left: 28px; }
   .band__title { font-size: 36px; }
   .split__h { font-size: 30px; }
 }
@@ -117,3 +120,4 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .example-card__cover { width: 44px; height: auto; border: var(--line-hair) solid var(--line); border-radius: var(--radius-sm); }
 .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 600px) { .cards--2 { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .pages img { transition: none; } }

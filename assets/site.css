@@ -42,8 +42,7 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 /* Senaste frågan står överst och svaret växer nedåt: sista turen fyller rutan. */
 .turn:last-child { min-height: calc(100dvh - var(--bar) - 190px); }
 .answer { display: flex; flex-direction: column; }
-.answer__note { margin-top: var(--space-2); color: var(--ink-muted); font-size: 13px; line-height: 18px; }
-.i8-msg__text, .i8-msg__text h3, .i8-msg__text h4, .i8-msg__h { font-size: 15px; line-height: 22px; }
+.i8-msg__text, .i8-msg__text h3, .i8-msg__text h4 { font-size: 15px; line-height: 22px; }
 .chat .i8-msg--lasse > :not(.i8-mark) { margin-left: var(--space-5); }
 /* Svarets text: luft mellan stycken, punktlistor med vanliga punkter, lagom radlängd. */
 .answer { gap: var(--space-3); max-width: var(--measure-chat, 120ch); }
@@ -107,7 +106,6 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .work__bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px 12px 24px; border-bottom: var(--line-hair) solid var(--line); }
 .work__who { margin-right: auto; display: flex; align-items: center; gap: var(--space-2); font: 400 13px/18px var(--font-sans); color: var(--ink-muted); min-width: 0; }
 .work__who b { font-weight: 600; color: var(--primary); }
-.work__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 28px; }
 
 /* Vänsterkolumnen: toppraden och samtalet. */
 .leftcol { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding-bottom: var(--foot); }
@@ -185,7 +183,7 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .fk__item.is-on { background: var(--sage-soft); box-shadow: inset var(--line-bold) 0 0 var(--sage); }
 .fk__nr { width: 20px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .fk__name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-weight: 600; }
-.fk__name small, .fk__min small { font-weight: 400; font-size: 11px; color: var(--ink-muted); }
+.fk__name small, .fk__min small { font-weight: 400; font-size: 12px; color: var(--ink-muted); }
 .fk__min { display: flex; flex-direction: column; align-items: flex-end; font-weight: 500; font-variant-numeric: tabular-nums; }
 .fk__detail { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .fk__kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
@@ -200,7 +198,7 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .askbox__choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .askbox__chip { border: var(--line-hair) solid var(--line-strong); background: var(--surface-app); color: var(--ink); cursor: pointer;
   padding: 8px 14px; border-radius: var(--radius-md); font: 600 14px/18px var(--font-sans); text-align: left;
-  transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease; }
+  transition: background-color var(--duration-fast) cubic-bezier(.2,.7,.2,1), border-color var(--duration-fast) cubic-bezier(.2,.7,.2,1); }
 .askbox__chip:hover { background: var(--surface-raised); border-color: var(--primary); }
 .askbox__chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .askbox__chip.is-cta { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
@@ -303,7 +301,7 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .room, .work { transition: none; }
+  .room, .work, .askbox__chip { transition: none; }
   .kmap__leg, .kmap__group { animation: none; stroke-dashoffset: 0; opacity: .9; }
   .kmap__area, .kmap__point { animation: none; opacity: 1; }
   .reach__bar i { animation: none; }
