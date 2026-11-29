@@ -1,20 +1,26 @@
 /* Sidhuvudet, gemensamt för startsidan och de riktiga sidorna (Om Lasse, Om oss, exemplen):
    den liggande åttan och menyn till vänster, inloggning och visning till höger. */
-.nav__home { display: flex; align-items: center; border: 0; background: none; padding: 0; cursor: pointer; }
-.nav__home img { height: 12px; width: auto; margin-left: 11px; }
+.nav__home { display: inline-flex; align-items: center; gap: var(--space-2); border: 0; background: none;
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); cursor: pointer;
+  transition: background-color var(--duration-fast) cubic-bezier(.2,.7,.2,1); }
+.nav__home:hover { background: var(--surface-raised); }
+.nav__home:focus-visible { outline: var(--line-bold) solid var(--focus); outline-offset: var(--line-bold); }
+.nav__home img { height: var(--space-3); width: auto; flex: none;
+  transition: transform var(--duration-fast) cubic-bezier(.2,.7,.2,1); }
+.nav__home:hover img { transform: scale(1.06); }
 .nav__home .top__symbol--dark, [data-theme=dark] .nav__home .top__symbol--light { display: none; }
 [data-theme=dark] .nav__home .top__symbol--dark { display: block; }
-.nav__links { display: flex; align-items: center; gap: var(--space-1); margin-left: var(--space-4); }
-.nav__link { display: inline-flex; align-items: center; height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-md);
-  font: 500 14px/18px var(--font-sans); color: var(--ink); text-decoration: none; white-space: nowrap;
-  transition: background-color var(--duration-fast) cubic-bezier(.2,.7,.2,1); }
-.nav__link:hover { background: var(--surface-raised); }
-.nav__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.nav__link[aria-current=page] { color: var(--primary); font-weight: 600; }
+.nav__links { display: flex; align-items: center; gap: var(--space-1); margin-left: var(--space-2); }
+.nav__link { display: inline-flex; align-items: center; height: var(--space-6); padding: 0 var(--space-3); border-radius: var(--radius-md);
+  font: 500 13px/1 var(--font-sans); color: var(--ink-muted); text-decoration: none; white-space: nowrap;
+  transition: background-color var(--duration-fast) cubic-bezier(.2,.7,.2,1), color var(--duration-fast) cubic-bezier(.2,.7,.2,1); }
+.nav__link:hover { background: var(--surface-raised); color: var(--ink); }
+.nav__link:focus-visible { outline: var(--line-bold) solid var(--focus); outline-offset: var(--line-bold); }
+.nav__link[aria-current=page] { background: var(--surface-raised); color: var(--primary); font-weight: 600; }
 @media (max-width: 600px) {
-  .nav__links { margin-left: var(--space-2); gap: 0; }
-  .nav__link { padding: 0 var(--space-2); font-size: 13px; }
+  .nav__links { margin-left: var(--space-1); gap: 0; }
+  .nav__link { padding: 0 var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav__link { transition: none; }
+  .nav__home, .nav__home img, .nav__link { transition: none; }
 }

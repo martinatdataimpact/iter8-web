@@ -172,8 +172,11 @@
       }
       [].concat(o.xAxis, o.yAxis).forEach(function (ax) {
         if (!ax) return;
+        var dense = ax.type !== 'value' && Array.isArray(ax.data) && ax.data.length > 10;
         ax.axisLine = { lineStyle: { color: line } }; ax.axisTick = { show: false };
-        ax.axisLabel = Object.assign({ color: muted }, ax.type === 'value' ? { formatter: num } : { interval: 0, fontSize: 11, hideOverlap: false });
+        ax.axisLabel = Object.assign({ color: muted }, ax.type === 'value' ? { formatter: num }
+          : dense ? { interval: 'auto', fontSize: 11, hideOverlap: true }
+          : { interval: 0, fontSize: 11, hideOverlap: true });
         ax.splitLine = { lineStyle: { color: line, type: 'dashed', opacity: 0.6 } };
         ax.nameTextStyle = Object.assign({ color: muted }, ax.nameTextStyle || {});
       });
@@ -196,15 +199,17 @@
   /* ── Tabell: designsystemets DataTable; en kolumn med light bär stoppljuset ── */
   var LJUS = { 'grön': 'var(--data-i-tid)', 'gul': 'var(--ochre)', 'röd': 'var(--data-sen)' };
   function Table(p) {
-    return h('div', { className: 'tablebox' }, h(I8.DataTable, { caption: p.caption,
-      columns: p.columns.map(function (c) {
-        return { key: c.key, label: c.label, num: !!c.num, render: function (v, r) {
-          var txt = v == null || v === '' ? '–' : typeof v === 'number' ? fmt(v, c.dec || 0) + (c.unit ? ' ' + c.unit : '') : v;
-          var l = c.light && r[c.key + '_ljus'];
-          return l ? h('span', { className: 'lt', style: { '--l': LJUS[l] } }, txt) : txt;
-        } };
-      }),
-      rows: p.rows }));
+    return h('figure', { className: 'fig' },
+      p.caption && h('figcaption', { className: 'fig__t' }, p.caption),
+      h('div', { className: 'tablebox' }, h(I8.DataTable, {
+        columns: p.columns.map(function (c) {
+          return { key: c.key, label: c.label, num: !!c.num, render: function (v, r) {
+            var txt = v == null || v === '' ? '–' : typeof v === 'number' ? fmt(v, c.dec || 0) + (c.unit ? ' ' + c.unit : '') : v;
+            var l = c.light && r[c.key + '_ljus'];
+            return l ? h('span', { className: 'lt', style: { '--l': LJUS[l] } }, txt) : txt;
+          } };
+        }),
+        rows: p.rows })));
   }
 
   /* ── Karta utan baskarta: banor, färgade, ritade en i taget ─────────────── */
@@ -257,10 +262,20 @@
       })),
       h('div', { className: 'fk__detail', key: sel },
         h('h3', { className: 'h3', style: { margin: 0 } }, cur.plats + ', ' + cur.kommun.toLowerCase()),
-        h('div', { className: 'fk__kpi' },
-          h(I8.KpiTile, { label: 'Turer per vardag', value: fmt(cur.turer), raised: true }),
-          h(I8.KpiTile, { label: 'Typisk tid', value: fmt(cur.median_s, 1), unit: 's', note: 'snabbaste tiondelen ' + fmt(cur.p10_s, 0) + ' s', raised: true }),
-          h(I8.KpiTile, { label: 'Möjlig tidsvinst', value: fmt(cur.sparad_min, 0), unit: 'min', note: 'per vardag, som tak', raised: true })),
+        h('dl', { className: 'fk__kpis' },
+          h('div', null,
+            h('dt', null, 'Turer per vardag'),
+            h('dd', null, h('span', { className: 'fk__kpi-val' }, fmt(cur.turer)))),
+          h('div', null,
+            h('dt', null, 'Typisk tid'),
+            h('dd', null,
+              h('span', { className: 'fk__kpi-val' }, fmt(cur.median_s, 1), h('small', null, 's')),
+              h('span', { className: 'fk__kpi-note' }, 'snabbaste tiondelen ' + fmt(cur.p10_s, 0) + ' s'))),
+          h('div', null,
+            h('dt', null, 'Möjlig tidsvinst'),
+            h('dd', null,
+              h('span', { className: 'fk__kpi-val' }, fmt(cur.sparad_min, 0), h('small', null, 'min')),
+              h('span', { className: 'fk__kpi-note' }, 'per vardag, som tak')))),
         h('p', { className: 'fig__t' }, 'Restiden på sträckan timme för timme, vardagar'),
         h(EChart, { option: cur.box, height: 240, dec: 0 }),
         h('p', { className: 'kmap__note' }, 'Lådan visar mittersta hälften av turerna, strecket medianen, morrhåren snabbaste och långsammaste tiondelen. Sträckan är ' + cur.langd_m + ' m.')));
@@ -319,16 +334,27 @@
     var live = phase !== 'think' ? undefined
       : steps.slice(0, stepN + 1).map(function (s, i) { return { label: s, state: i < stepN ? 'done' : 'run' }; });
     var done = phase === 'done';
-    var actions = done && a.canvas && !p.narrow && !p.viewOpen ? [{ label: 'Visa igen', onClick: function () { p.onView(t); } }] : undefined;
+    var hasViewAction = done && a.canvas && !p.narrow;
     return h('div', { className: 'turn', ref: p.last ? p.anchor : undefined },
-      h(I8.LasseMessage, { from: 'user', time: t.time }, a.q),
-      h(I8.LasseMessage, { from: 'lasse', time: t.time, steps: live, streaming: phase === 'write', how: done ? a.how : undefined, actions: actions },
+      h('div', { className: 'turn__asked' },
+        h('time', { className: 'turn__time' }, t.time),
+        h('span', { className: 'i8-msg__sr' }, 'Du sa: '),
+        h(I8.LasseMessage, { from: 'user' }, a.q)),
+      h(I8.LasseMessage, { from: 'lasse', time: t.time, steps: live, streaming: phase === 'write', how: done ? a.how : undefined },
         done && steps.length > 0 && h('details', { className: 'steps-done' },
           h('summary', null, steps.length + ' arbetssteg'),
           h('ul', { className: 'i8-msg__steps', 'aria-label': 'Vad Lasse gjorde' }, steps.map(function (s, i) {
             return h('li', { key: i, className: 'i8-msg__step is-done' }, h('span', { className: 'i8-msg__step-ico', 'aria-hidden': 'true' }), s);
           }))),
         phase !== 'think' && h('div', { className: 'answer' }, rich(parts, n))),
+      hasViewAction && h('div', { className: 'i8-msg__actions turn__actions' },
+        h(I8.Button, {
+          variant: 'secondary',
+          size: 'sm',
+          iconLeft: p.viewOpen ? 'check' : 'arrow-right',
+          className: p.viewOpen ? 'turn__act--active' : undefined,
+          onClick: function () { p.onView(t); }
+        }, p.viewOpen ? 'Visas nu' : 'Visa vyn')),
       // Tabeller, diagram och kartor som hör till svaret står i samtalet, under texten.
       done && a.chat && a.chat.length > 0 && h('div', { className: 'blocks' }, h(Blocks, { blocks: a.chat, label: a.q })),
       // På en smal skärm står också ytans innehåll i samtalet.
@@ -347,24 +373,36 @@
     useEffect(function () { if (own && inp.current) inp.current.focus(); }, [own]);
     function send(e) { e.preventDefault(); var q = text.trim(); if (!q) return; setText(''); setOwn(false); p.onOwn(q); }
     var idle = p.typed == null && !p.busy;
-    return h('div', { className: 'askbox' + (p.landing ? ' askbox--landing' : '') },
-      idle && !own && p.choices.length > 0 && h('div', { className: 'askbox__choices', role: 'group', 'aria-label': 'Välj en fråga' },
-        p.choices.map(function (c) {
-          return h('button', { key: c.id, type: 'button', className: 'askbox__chip' + (c.cta ? ' is-cta' : ''), title: c.q, onClick: function () { p.onPick(c); } }, c.chip);
-        })),
+    var choicesEl = idle && !own && p.choices.length > 0 && h('div', { className: 'askbox__choices', role: 'group', 'aria-label': 'Välj en fråga' },
+      p.choices.map(function (c) {
+        return h('button', {
+          key: c.id,
+          type: 'button',
+          className: 'askbox__chip' + (c.cta ? ' is-cta' : p.landing ? ' askbox__chip--starter' : ''),
+          title: c.q,
+          onClick: function () { p.onPick(c); }
+        },
+          h('span', null, c.chip),
+          h('svg', { className: 'askbox__chip-ico', viewBox: '0 0 24 24', 'aria-hidden': 'true' },
+            h('path', { d: 'M5 12h14M13 6l6 6-6 6' })));
+      }));
+    var boxEl = h('div', { className: 'askbox' + (p.landing ? ' askbox--landing' : '') },
       own
         ? h('form', { className: 'askbox__own', onSubmit: send },
             h('label', { className: 'i8-msg__sr', htmlFor: 'egen' }, 'Din egen fråga'),
-            h('input', { id: 'egen', ref: inp, className: 'askbox__input', value: text, maxLength: 300, placeholder: 'Skriv din egen fråga', autoComplete: 'off',
+            h('input', { id: 'egen', ref: inp, className: 'askbox__input', value: text, maxLength: 300, placeholder: 'Fråga vad som helst, men var gärna så specifik som möjligt', autoComplete: 'off',
               onChange: function (e) { setText(e.target.value); }, onKeyDown: function (e) { if (e.key === 'Escape') setOwn(false); } }),
             h(I8.Button, { variant: 'ghost', size: 'sm', onClick: function () { setOwn(false); } }, 'Avbryt'),
-            h(I8.Button, { variant: 'accent', size: 'sm', type: 'submit', disabled: !text.trim() }, 'Skicka'))
+            h(I8.Button, { variant: 'accent', size: 'sm', type: 'submit', disabled: !text.trim() }, 'Fråga'))
         : h('div', { className: 'askbox__line', 'aria-live': 'polite' },
             p.typed != null ? h('span', { className: 'askbox__typed' }, p.typed, h('span', { className: 'i8-caret', 'aria-hidden': 'true' }))
-              : h('span', { className: 'askbox__hint' }, p.busy ? 'Lasse arbetar …' : p.choices.length ? 'Välj en fråga här ovanför' : '')),
+              : h('span', { className: 'askbox__hint' }, p.busy ? 'Lasse arbetar …' : p.choices.length ? (p.landing ? 'Välj en fråga här nedanför, eller ställ din egen' : 'Välj en följdfråga ovan, eller ställ din egen') : '')),
       !own && h('div', { className: 'askbox__bar' },
         h('span', { className: 'askbox__fine' }, 'Frågorna är färdiga exempel ur riktig trafik. Orter och linjer är dolda.'),
         idle && h('button', { type: 'button', className: 'askbox__ownlink', onClick: function () { track('own_question_open'); setOwn(true); } }, 'Ställ en egen fråga')));
+    return h('div', { className: 'askbox-wrap' },
+      p.landing ? boxEl : choicesEl,
+      p.landing ? choicesEl : boxEl);
   }
 
   /* ── Bokningen: Google Kalenders bokningsschema i en ruta ovanpå sidan ──── */
@@ -459,7 +497,8 @@
     var bk = useState(false), booking = bk[0], setBooking = bk[1];
     var sp = useState(CHAT_SPLIT.initial), split = sp[0], setSplit = sp[1];           // samtalets andel bredvid ytan
     var dg = useState(false), dragging = dg[0], setDragging = dg[1];
-    var roomRef = useRef(null);
+    var fb = useState(false), farFromBottom = fb[0], setFarFromBottom = fb[1];
+    var roomRef = useRef(null), scrollerRef = useRef(null);
     var ownQ = useRef(''), ids = useRef(0), timer = useRef(null);
     var anchor = useRef(null), pickRef = useRef(null), stopAuto = useRef(null);
     var started = turns.length > 0;
@@ -525,10 +564,41 @@
       return stop;
     }, []);
 
-    // Senaste frågan förankras överst; svaret växer nedåt utan att sidan rullar.
+    // Senaste frågan förankras exakt överst (som app2/src/ui/useAnchoredScroll.ts):
+    // sista turen får min-height = rullningsytans höjd så att frågan alltid kan stå överst,
+    // och sidan rullar aldrig medan svaret strömmar.
+    var tailRef = useRef(null);
+    function sizeTail() {
+      var el = scrollerRef.current;
+      if (!el) return null;
+      var all = el.querySelectorAll('.turn');
+      var last = all[all.length - 1] || null;
+      if (tailRef.current && tailRef.current !== last) tailRef.current.style.minHeight = '';
+      tailRef.current = last;
+      if (!last || !last.parentElement) return null;
+      var col = getComputedStyle(last.parentElement);
+      var above = parseFloat(col.paddingTop) || 0;
+      var room = el.clientHeight - above - (parseFloat(col.paddingBottom) || 0);
+      last.style.minHeight = room > 0 ? room + 'px' : '';
+      return { el: el, last: last, above: above };
+    }
     useEffect(function () {
-      if (anchor.current) anchor.current.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      if (!turns.length) return;
+      var id = requestAnimationFrame(function () {
+        var t = sizeTail();
+        if (!t) return;
+        var top = t.el.scrollTop + t.last.getBoundingClientRect().top - t.el.getBoundingClientRect().top - t.above;
+        t.el.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      return function () { cancelAnimationFrame(id); };
     }, [turns.length]);
+    useEffect(function () {
+      var el = scrollerRef.current;
+      if (!el || !window.ResizeObserver) return;
+      var ro = new ResizeObserver(function () { sizeTail(); });
+      ro.observe(el);
+      return function () { ro.disconnect(); };
+    }, []);
     useEffect(function () { return function () { clearTimeout(timer.current); }; }, []);
     // Länkarna ut ur sidan: bokningen, mejlet och inloggningen. Bokningen öppnas här i stället för att
     // lämna sidan, när bokningsschemat går att bädda in.
@@ -566,42 +636,64 @@
     }
 
     var chat = h('section', { className: 'chat', 'aria-label': 'Samtal med Lasse' },
-      h('div', { className: 'chat__scroll' }, h('div', { className: 'chat__col' },
-        notices('flow'),
-        !started && h('div', { className: 'intro' }, h(I8.LasseMark, { size: 'lg' }), h(I8.Tagline, { prefix: TAGLINE, words: WORDS, hold: 2600 }),
-          h('p', { className: 'intro__lead body-lg' }, 'Fråga Lasse och få svar på nästan vad som helst.')),
-        !started && askbox,
-        turns.map(function (t, i) {
-          return h(Turn, { key: t.id, turn: t, last: i === turns.length - 1, anchor: anchor, narrow: narrow, viewOpen: viewId === t.id,
-            onView: function (x) { track('view_open', { question_id: x.a.id, view: x.a.canvas.from }); setViewId(x.id); }, onDone: onDone });
-        }))),
+      h('div', { className: 'chat__stage' },
+        h('div', {
+          className: 'chat__scroll',
+          ref: scrollerRef,
+          onScroll: function (e) {
+            var el = e.currentTarget;
+            setFarFromBottom(el.scrollHeight - el.scrollTop - el.clientHeight > 360);
+          }
+        }, h('div', { className: 'chat__col' },
+          !started && h('div', { className: 'landing' },
+            notices('flow'),
+            h('div', { className: 'landing__head' },
+              h(I8.LasseMark, { size: 'lg' }),
+              h(I8.Tagline, { prefix: TAGLINE, words: WORDS, hold: 2600 }),
+              h('p', { className: 'intro__lead body-lg' }, 'Fråga Lasse och få svar på nästan vad som helst.')),
+            askbox),
+          turns.map(function (t, i) {
+            return h(Turn, { key: t.id, turn: t, last: i === turns.length - 1, anchor: anchor, narrow: narrow, viewOpen: viewId === t.id,
+              onView: function (x) { track('view_open', { question_id: x.a.id, view: x.a.canvas.from }); setViewId(x.id); }, onDone: onDone });
+          }))),
+        started && farFromBottom && h('button', {
+          type: 'button',
+          className: 'chat__jump',
+          'aria-label': 'Hoppa längst ned i samtalet',
+          onClick: function () {
+            if (scrollerRef.current) scrollerRef.current.scrollTo({ top: scrollerRef.current.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+          }
+        },
+          h('span', null, 'Längst ned'),
+          h('svg', { className: 'chat__jump-ico', viewBox: '0 0 24 24', 'aria-hidden': 'true' },
+            h('path', { d: 'M12 5v14M6 13l6 6 6-6' })))),
       started && askbox);
 
     var shown = null;
     turns.forEach(function (t) { if (t.id === viewId && t.a.canvas) shown = t; });
     var mapOpen = !!shown && !narrow, cv = shown && shown.a.canvas;
-    var columns = mapOpen ? 'minmax(320px, ' + split + 'fr) var(--space-4) minmax(0, ' + (1 - split) + 'fr)' : undefined;
+    var columns = mapOpen ? 'minmax(320px, ' + split + 'fr) var(--space-3) minmax(0, ' + (1 - split) + 'fr)' : undefined;
     var cls = ['room', mapOpen && 'room--split', dragging && 'room--dragging'].filter(Boolean).join(' ');
 
     return h('div', { className: 'page' },
-      h('header', { className: 'top' },
-        h('span', { className: 'top__known' }, 'Redan kund?'),
-        h(I8.Button, { variant: 'ghost', size: 'sm', href: LOGIN }, 'Logga in'),
-        h(I8.Button, { variant: 'secondary', size: 'sm', href: BOOK }, 'Boka en visning')),
+      h('header', { className: 'topbar' },
+        h('div', { className: 'modebar' },
+          h('button', { type: 'button', className: 'nav__home', title: 'Börja om', onClick: startOver },
+            h('img', { className: 'top__symbol--light', src: 'assets/ds/logotyp/iter8-symbol-liggande-navy.svg', alt: 'iter8' }),
+            h('img', { className: 'top__symbol--dark', src: 'assets/ds/logotyp/iter8-symbol-liggande-beige.svg', alt: 'iter8' })),
+          // Menyn: riktiga sidor, samma sidhuvud som där (assets/sidhuvud.css).
+          h('nav', { className: 'nav__links', 'aria-label': 'Meny' },
+            h('a', { className: 'nav__link', href: '/om-lasse/' }, 'Om Lasse'),
+            h('a', { className: 'nav__link', href: '/om-oss/' }, 'Om oss')),
+          started && !narrow && h(I8.Button, { variant: 'ghost', size: 'sm', onClick: startOver }, 'Börja om')),
+        h('div', { className: 'topbar__mid' }, notices('bar')),
+        h('div', { className: 'top' },
+          h('span', { className: 'top__known' }, 'Redan kund?'),
+          h(I8.Button, { variant: 'ghost', size: 'sm', href: LOGIN }, 'Logga in'),
+          h(I8.Button, { variant: 'secondary', size: 'sm', href: BOOK }, 'Boka en visning'))),
 
       h('main', { ref: roomRef, className: cls, style: columns ? { gridTemplateColumns: columns } : undefined },
-        h('div', { className: 'leftcol' },
-          h('div', { className: 'modebar' },
-            h('button', { type: 'button', className: 'nav__home', title: 'Börja om', onClick: startOver },
-              h('img', { className: 'top__symbol--light', src: 'assets/ds/logotyp/iter8-symbol-liggande-navy.svg', alt: 'iter8' }),
-              h('img', { className: 'top__symbol--dark', src: 'assets/ds/logotyp/iter8-symbol-liggande-beige.svg', alt: 'iter8' })),
-            // Menyn: riktiga sidor, samma sidhuvud som där (assets/sidhuvud.css).
-            h('nav', { className: 'nav__links', 'aria-label': 'Meny' },
-              h('a', { className: 'nav__link', href: '/om-lasse/' }, 'Om Lasse'),
-              h('a', { className: 'nav__link', href: '/om-oss/' }, 'Om oss')),
-            notices('bar'),
-            started && !narrow && h(I8.Button, { variant: 'ghost', size: 'sm', onClick: startOver }, 'Börja om')),
-          chat),
+        h('div', { className: 'leftcol' }, chat),
         mapOpen ? h(Divider, { split: split, range: CHAT_SPLIT, label: 'Ändra bredden på samtalet och ytan', onChange: setSplit, onDragging: setDragging, room: roomRef })
           : h('div', { className: 'divider divider--off', 'aria-hidden': 'true' }),
         h('aside', { className: 'work' + (mapOpen && cv.from !== 'lasse' ? ' work--blue' : ''), 'aria-hidden': !mapOpen },
