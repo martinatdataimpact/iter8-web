@@ -76,6 +76,7 @@
     if (!CF_LIVE) return;
     var path = activityPath(name, params || {});
     if (!path || ACTIVITY_PATHS.indexOf(path) < 0) return;
+    if (window.dataLayer) window.dataLayer.push({ event: name, activity_path: '/' + path });
     // Cloudflares skript räknar varje adressbyte där webbläsaren har Navigation API, annars bara pushState.
     try {
       if ('navigation' in window) window.history.replaceState(null, '', '/' + path);
@@ -93,7 +94,7 @@
   }
 
   /* Taglinens sista ord roterar genom det Lasse har koll på. Det börjar inte på kollektivtrafik. */
-  var TAGLINE = 'Din nya kollega, med väldigt bra koll på ';
+  var TAGLINE = 'Din nya kollega, med väldigt\nbra koll på ';
   var WORDS = ['demografi', 'arbetsplatser', 'restider', 'punktlighet', 'kollektivtrafik', 'väder', 'utbud', 'trafikstörningar',
     'hållplatser', 'tidtabeller', 'omlopp', 'målpunkter', 'framkomlighet', 'beläggning', 'data'];
 
@@ -648,7 +649,6 @@
           !started && h('div', { className: 'landing' },
             notices('flow'),
             h('div', { className: 'landing__head' },
-              h(I8.LasseMark, { size: 'lg' }),
               h(I8.Tagline, { prefix: TAGLINE, words: WORDS, hold: 2600 }),
               h('p', { className: 'intro__lead body-lg' }, 'Fråga Lasse och få svar på nästan vad som helst.')),
             askbox),

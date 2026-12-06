@@ -1,19 +1,80 @@
 <!doctype html>
 <html lang="sv" data-theme="light">
 <head>
+<!-- Google Tag Manager (Consent Mode v2: kakfri mätning, ingen cookiebanner) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted'
+  });
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WWR9X4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lasse – din nya kollega</title>
-<meta name="description" content="Lasse är din nya kollega, med väldigt bra koll på kollektivtrafik. Fråga honom och få svar på nästan vad som helst. Boka en visning.">
+<title>iter8 – Lasse, AI-analyskollega för svensk kollektivtrafik</title>
+<meta name="description" content="Lasse från iter8 är din analyskollega för kollektivtrafik. Analysera körtider, punktlighet, framkomlighet och omlopp på sekunder – omkring 90 % av Sveriges trafikdata finns redan på plats.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lasse – din nya kollega">
-<meta property="og:description" content="Din nya kollega, med väldigt bra koll på kollektivtrafik. Boka en visning.">
+<meta property="og:title" content="iter8 – Lasse, AI-analyskollega för svensk kollektivtrafik">
+<meta property="og:description" content="Analysera körtider, punktlighet, framkomlighet och omlopp i svensk kollektivtrafik på sekunder. Boka en visning.">
 <meta property="og:url" content="https://iter8.se/">
 <meta property="og:image" content="https://iter8.se/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://iter8.se/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://iter8.se/#organization",
+      "name": "iter8 AB",
+      "url": "https://iter8.se/",
+      "logo": "https://iter8.se/assets/ds/logotyp/iter8-ikon-liggande-beige-pa-navy-512px.png",
+      "email": "lasse@iter8.se",
+      "taxID": "559591-9423",
+      "foundingDate": "2026",
+      "areaServed": "SE",
+      "sameAs": ["https://www.linkedin.com/company/iter-8/"],
+      "founder": [
+        { "@type": "Person", "name": "Eva-Marie Wenehed" },
+        { "@type": "Person", "name": "Martin Bergström" }
+      ],
+      "description": "iter8 AB utvecklar Lasse, ett fackverktyg och AI-analyskollega för trafikplanering, körtidsanalys, punktlighet och framkomlighet i svensk kollektivtrafik."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://iter8.se/#lasse",
+      "name": "Lasse",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "sv",
+      "url": "https://iter8.se/om-lasse/",
+      "provider": { "@id": "https://iter8.se/#organization" },
+      "description": "AI-analyskollega och fackverktyg för svensk kollektivtrafik. Analyserar körtider, punktlighet, framkomlighet, flaskhalsar och omlopp baserat på kvalitetssäkrad GTFS- och realtidsdata (omkring 90 % av Sveriges kollektivtrafikdata redan på plats)."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://iter8.se/#website",
+      "url": "https://iter8.se/",
+      "name": "iter8 – Lasse",
+      "inLanguage": "sv",
+      "publisher": { "@id": "https://iter8.se/#organization" }
+    }
+  ]
+}
+</script>
 <!-- Den liggande åttan: designsystemets favicon och appikon -->
 <link rel="icon" href="assets/ds/logotyp/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" href="assets/ds/logotyp/iter8-ikon-liggande-beige-pa-navy-512px.png" sizes="512x512">
@@ -43,14 +104,14 @@
   <p class="curtain__line">Får vi presentera <em>Lasse</em>.</p>
 </div>
 <div id="app">
-  <!-- Reserv utan JS: samma öppning som sidan ritar. -->
+  <!-- Reserv utan JS: samma öppning som sidan ritar, plus kort saklig översikt för läsare och sökmotorer. -->
   <main class="fallback">
-    <p class="i8 i8-mark"><span class="i8-mark__dot" aria-hidden="true"></span>Lasse.</p>
-    <h1 class="i8 i8-tagline display-1">Din nya kollega, med väldigt bra koll på <em class="i8-tagline__word">kollektivtrafik</em></h1>
-    <p class="body-lg">Fråga Lasse och få svar på nästan vad som helst.</p>
+    <h1 class="i8 i8-tagline display-1">Din nya kollega, med väldigt<br>bra koll på <em class="i8-tagline__word">kollektivtrafik</em></h1>
+    <p class="body-lg">Lasse från iter8 är en AI-analyskollega för trafikplanering. Fråga om körtider, punktlighet, framkomlighet, flaskhalsar och omlopp och få svar i tabeller, grafer, interaktiva kartor och beslutsunderlag på sekunder.</p>
+    <p class="body-sm">Omkring 90 % av Sveriges kollektivtrafikdata finns redan kvalitetssäkrad och klar i plattformen – från planerade tidtabeller och faktiskt utfall ned till enskilda vägsegment till demografi, arbetsplatser, målpunkter, väder och trafikmeddelanden.</p>
     <p><a class="i8 i8-btn i8-btn--primary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2dCYjpomaH7pvcBEw5VV6MGM3fPj4rlSp1hGjdbMZ2urgOaoK-dh-CQYD_VnUJyvvlOSBXT5Xk">Boka en visning</a></p>
     <p class="body-sm">Redan kund? <a href="https://app.iter8.se">Logga in</a></p>
-    <p class="body-sm"><a href="/om-lasse/">Om Lasse</a> · <a href="/om-oss/">Om oss</a></p>
+    <p class="body-sm"><a href="/om-lasse/">Om Lasse</a> · <a href="/om-oss/">Om oss</a> · <a href="/exempel/framkomlighet/">Exempel: Framkomlighet i Region X</a></p>
   </main>
 </div>
 

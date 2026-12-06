@@ -1,0 +1,49 @@
+User-agent: *
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: GPTBot
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /fraga
+Disallow: /slut
+Disallow: /boka
+
+Sitemap: https://iter8.se/sitemap.xml

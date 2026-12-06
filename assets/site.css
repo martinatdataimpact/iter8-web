@@ -62,8 +62,9 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .landing { display: flex; flex-direction: column; gap: var(--space-5); max-width: min(var(--chat-width, 680px), 680px);
   width: 100%; margin: 0 auto; padding: var(--space-4) 0; }
 .landing__head { display: flex; flex-direction: column; gap: var(--space-3); }
-/* Taglinens roterande ord står alltid på egen rad, så raderna ovanför och under aldrig flyttar sig. */
-.i8-tagline__word { display: block; white-space: nowrap; }
+/* Taglinen bryts efter "väldigt" så att andra raden är "bra koll på <ord>". */
+.i8-tagline { white-space: pre-line; }
+.i8-tagline__word { white-space: nowrap; }
 .room--split .i8-tagline { font-size: clamp(36px, 3.6vw, 48px); }
 .intro__lead { margin: 0; color: var(--ink-muted); }
 
