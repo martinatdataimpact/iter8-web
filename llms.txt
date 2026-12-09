@@ -29,13 +29,16 @@ Vanliga analysområden:
 ## Om bolaget och grundarna
 
 - **Bolag:** iter8 AB (org.nr 559591-9423), Sverige.
-- **Grundare:** Eva-Marie Wenehed och Martin Bergström, som sedan 2019 arbetat med kollektivtrafik hos regioner, städer, operatörer och akademi i hela Sverige och tidigare skapade och byggde upp verktyget Flowmapper. De startade iter8 våren 2026 tillsammans med en referensgrupp av ett 30-tal branschkollegor från ett 10-tal organisationer.
+- **Grundare:**
+  - **Eva-Marie Wenehed** (Medgrundare · Kundansvarig) — eva-marie@iter8.se · https://www.linkedin.com/in/eva-marie-wenehed-739416a5/
+  - **Martin Bergström** (Medgrundare · Tech) — martin@iter8.se · https://www.linkedin.com/in/martin-bergstrom/
+- Eva-Marie och Martin har sedan 2019 arbetat med kollektivtrafik hos regioner, städer, operatörer och akademi i hela Sverige och skapade tidigare verktyget Flowmapper. De startade iter8 våren 2026 tillsammans med en referensgrupp av ett 30-tal branschkollegor från ett 10-tal organisationer.
 
 ## Sidor på iter8.se
 
 - [Startsida – Interaktiv förhandsvisning av Lasse](https://iter8.se/): Testa inspelade frågor och svar från Lasse med tabeller, diagram och kartor.
 - [Om Lasse](https://iter8.se/om-lasse/): Vad Lasse gör, vilken data Lasse har koll på, jämförelse med manuella uttag och hur tjänsten köps.
-- [Om oss](https://iter8.se/om-oss/): Målet bakom iter8, grundarna Eva-Marie Wenehed och Martin Bergström, namnet och bolagsuppgifter.
+- [Om oss](https://iter8.se/om-oss/): Målet bakom iter8, grundarna Eva-Marie Wenehed och Martin Bergström med kontakt- och LinkedIn-länkar, namnet och bolagsuppgifter.
 - [Exempel på åtgärdsunderlag: Framkomlighet i Region X](https://iter8.se/exempel/framkomlighet/): Konkret 17-sidigt beslutsunderlag som visar var bussar tappar 349 fordonstimmar/vardag, 570 fordonstimmar dold försening och hur platser prioriteras.
 - [PDF: Framkomlighet i Region X](https://iter8.se/assets/exempel/framkomlighet/framkomlighet-region-x.pdf): Fullständigt 17-sidigt åtgärdsunderlag i PDF-format.
 

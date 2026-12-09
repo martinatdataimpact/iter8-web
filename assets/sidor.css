@@ -124,5 +124,20 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .example-card { box-sizing: border-box; max-width: 560px; text-decoration: none; }
 .example-card__cover { width: 44px; height: auto; border: var(--line-hair) solid var(--line); border-radius: var(--radius-sm); }
 .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 600px) { .cards--2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Grundarkort på Om oss: namn, roll, kort bio och direktlänkar till LinkedIn och e-post. */
+.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.founder { padding: var(--space-5); background: var(--surface-paper); border: var(--line-hair) solid var(--line); border-radius: var(--radius-lg);
+  display: flex; flex-direction: column; gap: var(--space-3); }
+.founder__head { display: flex; flex-direction: column; gap: var(--space-1); }
+.founder__name { margin: 0; font: 600 18px/24px var(--font-sans); color: var(--primary); }
+.founder__role { margin: 0; font: 500 13px/18px var(--font-sans); color: var(--sage-strong); }
+.founder__bio { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink); }
+.founder__links { margin-top: auto; padding-top: var(--space-3); border-top: var(--line-hair) solid var(--line);
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font: 500 13px/18px var(--font-sans); }
+.founder__links a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .cards--2, .founders { grid-template-columns: minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) { .pages img { transition: none; } }
