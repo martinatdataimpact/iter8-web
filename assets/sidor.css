@@ -16,7 +16,7 @@ body { margin: 0; background: var(--surface-app); color: var(--ink); font-family
 .sec:first-child { border-top: 0; }
 .sec__h { margin: 0 0 var(--space-5); font: 700 11px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
 .prose { max-width: var(--measure); display: flex; flex-direction: column; gap: var(--space-4); }
-.prose p { margin: 0; font-size: 17px; line-height: 27px; }
+.prose p { margin: 0; font-size: 17px; line-height: 27px; text-wrap: pretty; }
 .prose a, .foot a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
 .muted { color: var(--ink-muted); }
 
@@ -35,7 +35,7 @@ body.is-home { min-height: 100dvh; display: flex; flex-direction: column; }
 .lead__tag { margin: 0; font: 700 11px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--sage-strong); }
 .lead__title { margin: 0; font: 400 clamp(32px, 4.4vw, 56px)/1.08 var(--font-serif); letter-spacing: -0.01em; color: var(--primary); }
 .lead__title em { font-style: italic; color: var(--sage-strong); }
-.lead__ingress { margin: 0; max-width: 52ch; font-size: 20px; line-height: 30px; color: var(--ink); }
+.lead__ingress { margin: 0; max-width: 82ch; font-size: 20px; line-height: 30px; color: var(--ink); text-wrap: pretty; }
 .lead__meta { margin: 0; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
 .lead__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .lead__cover { display: block; }
@@ -50,7 +50,7 @@ body.is-home { min-height: 100dvh; display: flex; flex-direction: column; }
 .card { padding: var(--space-5); background: var(--surface-paper); border: var(--line-hair) solid var(--line); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-2); }
 .card h3 { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--primary); }
 .card__ico { color: var(--primary); margin-bottom: var(--space-2); }
-.card p { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink-muted); }
+.card p { margin: 0; font-size: 15px; line-height: 23px; color: var(--ink-muted); text-wrap: pretty; }
 .knows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .knows li { padding: var(--space-4); background: var(--surface-raised); border-radius: var(--radius-lg); font: 600 15px/21px var(--font-sans); color: var(--primary);
   display: flex; flex-direction: column; gap: var(--space-3); }
@@ -93,7 +93,7 @@ body.is-home { min-height: 100dvh; display: flex; flex-direction: column; }
 .band .wrap { padding-top: var(--space-8); padding-bottom: var(--space-8); display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
 .band__title { margin: 0; font: 400 48px/1.08 var(--font-serif); max-width: 20ch; }
 .band__title em { font-style: italic; color: var(--sage-soft); }
-.band p { margin: 0; font-size: 18px; line-height: 28px; max-width: 56ch; color: color-mix(in srgb, var(--on-primary) 80%, transparent); }
+.band p { margin: 0; font-size: 18px; line-height: 28px; max-width: var(--measure); color: color-mix(in srgb, var(--on-primary) 80%, transparent); }
 .band a:not(.i8-btn) { color: inherit; text-underline-offset: 3px; }
 
 .foot { padding: var(--space-6) 0 var(--space-7); border-top: var(--line-hair) solid var(--line); }
@@ -146,7 +146,7 @@ body.is-home { min-height: 100dvh; display: flex; flex-direction: column; }
 .founder__head { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .founder__name { margin: 0; font: 600 18px/24px var(--font-sans); color: var(--primary); }
 .prose .founder__role, .founder__role { margin: 0; font: 500 13px/18px var(--font-sans); color: var(--sage-strong); }
-.prose .founder__bio, .founder__bio { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); }
+.prose .founder__bio, .founder__bio { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
 .founder__links { margin-top: auto; padding-top: var(--space-3); border-top: var(--line-hair) solid var(--line);
   display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font: 500 13px/18px var(--font-sans); }
 .founder__links a { color: var(--link); text-decoration-thickness: var(--line-hair); text-underline-offset: 3px; }
