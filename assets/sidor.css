@@ -31,8 +31,6 @@ body.is-home { min-height: 100dvh; display: flex; flex-direction: column; }
 .home__title em { font-style: italic; color: var(--sage-strong); }
 .home__sub { margin: 0; max-width: 56ch; font: 400 20px/30px var(--font-sans); color: var(--ink-muted); }
 .home__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); padding-top: var(--space-2); }
-.home__sign { margin: var(--space-4) 0 0; font: 400 15px/22px var(--font-sans); color: var(--ink-muted); }
-.home__sign em { font-style: italic; color: var(--primary); }
 .lead__txt { display: flex; flex-direction: column; gap: var(--space-5); }
 .lead__tag { margin: 0; font: 700 11px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--sage-strong); }
 .lead__title { margin: 0; font: 400 clamp(32px, 4.4vw, 56px)/1.08 var(--font-serif); letter-spacing: -0.01em; color: var(--primary); }
@@ -156,4 +154,24 @@ body.is-home { min-height: 100dvh; display: flex; flex-direction: column; }
 @media (max-width: 720px) {
   .cards--2, .founders { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .pages img { transition: none; } }
+/* Ridån på startsidan: den liggande åttan på navy, "iter8 – to iterate", och så går den upp. */
+.curtain { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(32px, 6vh, 72px); padding: var(--space-5); background: var(--primary); color: var(--on-primary); cursor: pointer;
+  animation: curtain-up 1100ms cubic-bezier(.7,0,.2,1) 2700ms both; }
+.curtain.is-up { animation-delay: 0ms; }
+.curtain__eight { width: min(72vw, 980px); aspect-ratio: 2.3; background: var(--on-primary);
+  -webkit-mask: url(ds/logotyp/iter8-symbol-liggande-beige.svg) center / contain no-repeat;
+  mask: url(ds/logotyp/iter8-symbol-liggande-beige.svg) center / contain no-repeat;
+  animation: curtain-in 900ms cubic-bezier(.2,.7,.2,1) both; }
+.curtain__line { margin: 0; text-align: center; font: 400 clamp(28px, 4vw, 48px)/1.1 var(--font-serif); letter-spacing: -0.01em;
+  animation: curtain-in 900ms cubic-bezier(.2,.7,.2,1) 500ms both; }
+.curtain__line em { font-style: italic; }
+@keyframes curtain-up { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes curtain-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes curtain-in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pages img { transition: none; }
+  .curtain { animation: curtain-fade 400ms ease 1800ms both; }
+  .curtain__eight, .curtain__line { animation: none; }
+}
