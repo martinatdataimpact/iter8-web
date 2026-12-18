@@ -1,30 +1,6 @@
-# iter8 – Lasse, AI-analyskollega för svensk kollektivtrafik
+# iter8 – Lasse
 
-> iter8 AB utvecklar **Lasse**, ett fackverktyg och AI-analyskollega för trafikplanering, körtidsanalys, punktlighetsanalys, framkomlighet och omlopp i svensk kollektivtrafik. Omkring 90 % av Sveriges kollektivtrafikdata finns redan kvalitetssäkrad och klar i plattformen.
-
-## Vad iter8 och Lasse gör
-
-Lasse kombinerar en stor, strukturerad och kvalitetsgranskad databas om kollektivtrafiken med ett AI-lager som gör det enkelt för trafikplanerare, analytiker och beslutsfattare att ställa frågor på vanlig svenska och få svar i form av tabeller, grafer, interaktiva kartor, beslutsunderlag (PDF) och dataexport på sekunder eller minuter.
-
-Vanliga analysområden:
-- **Körtidsanalys och körtidsavvikelser:** verklig körtid jämfört med tidtabell per linje, tur, tidsband och enskilt vägsegment (korsning för korsning).
-- **Punktlighet och dold försening:** identifiering av förseningskällor, ojämn framkomlighet och hur mycket luft som krävs i tidtabellen (t.ex. P90-körtid för hela körvägen).
-- **Framkomlighetsanalys för buss:** var bussarna tappar tid, hur många fordonstimmar per vardag som går förlorade, vilka flaskhalsar och signalkorsningar som väger tyngst samt underlag till väghållare (kommun och Trafikverket).
-- **Omlopp och trafikplanering:** påverkan på omlopp, fordonstimmar och kostnad när körtider eller linjesträckningar förändras.
-- **Helhetsbild av geografi och omvärld:** var människor bor och arbetar, betydelsefulla målpunkter, vägnamn, signalkorsningar, hastighetsgränser, restider med andra färdslag, väder och trafikmeddelanden.
-
-## Datatäckning och snabb uppstart
-
-- Omkring **90 % av Sveriges kollektivtrafikdata** (planerad trafik och faktiskt utfall via GTFS och realtidsdata/GTFS-RT, matchat ned till vägsegment) finns redan samlad och kvalitetssäkrad.
-- Organisationer kommer igång snabbt utan långa integrationsprojekt – data finns redan på plats, allt som behövs är konton.
-- Lasse är ett fackverktyg för trafikplanering (inte en generell AI-chattbot) och köps som en årlig prenumeration från iter8 AB.
-
-## Målgrupp
-
-- Regionala kollektivtrafikmyndigheter (RKM / regioner och trafikhuvudmän) i Sverige
-- Kommuner och väghållare som arbetar med kollektivtrafikens framkomlighet
-- Bussoperatörer och trafikföretag
-- Trafikplanerare, trafikanalytiker och framkomlighetsstrateger
+> iter8 AB utvecklar **Lasse** för svensk kollektivtrafik. Namnet kommer av latinets *iter* (väg) och engelskans *to iterate* – att upprepa, lära sig, pröva och börja om igen.
 
 ## Om bolaget och grundarna
 
@@ -32,18 +8,15 @@ Vanliga analysområden:
 - **Grundare:**
   - **Eva-Marie Wenehed** (Medgrundare · Kundansvarig) — eva-marie@iter8.se · https://www.linkedin.com/in/eva-marie-wenehed-739416a5/
   - **Martin Bergström** (Medgrundare · Tech) — martin@iter8.se · https://www.linkedin.com/in/martin-bergstrom/
-- Eva-Marie och Martin har sedan 2019 arbetat med kollektivtrafik hos regioner, städer, operatörer och akademi i hela Sverige och skapade tidigare verktyget Flowmapper. De startade iter8 våren 2026 tillsammans med en referensgrupp av ett 30-tal branschkollegor från ett 10-tal organisationer.
+- Eva-Marie och Martin har sedan 2019 arbetat med kollektivtrafik i Sverige och startade iter8 våren 2026.
 
 ## Sidor på iter8.se
 
-- [Startsida – Interaktiv förhandsvisning av Lasse](https://iter8.se/): Testa inspelade frågor och svar från Lasse med tabeller, diagram och kartor.
-- [Om Lasse](https://iter8.se/om-lasse/): Vad Lasse gör, vilken data Lasse har koll på, jämförelse med manuella uttag och hur tjänsten köps.
-- [Om oss](https://iter8.se/om-oss/): Målet bakom iter8, grundarna Eva-Marie Wenehed och Martin Bergström med kontakt- och LinkedIn-länkar, namnet och bolagsuppgifter.
-- [Exempel på åtgärdsunderlag: Framkomlighet i Region X](https://iter8.se/exempel/framkomlighet/): Konkret 17-sidigt beslutsunderlag som visar var bussar tappar 349 fordonstimmar/vardag, 570 fordonstimmar dold försening och hur platser prioriteras.
-- [PDF: Framkomlighet i Region X](https://iter8.se/assets/exempel/framkomlighet/framkomlighet-region-x.pdf): Fullständigt 17-sidigt åtgärdsunderlag i PDF-format.
+- [Startsida](https://iter8.se/): Välkomna Lasse, din nya kollega.
+- [Om Lasse](https://iter8.se/om-lasse/): Kort om Lasse och hur tjänsten köps.
+- [Om oss](https://iter8.se/om-oss/): Målet bakom iter8, grundarna, namnet och bolagsuppgifter.
 
 ## Kontakt
 
 - E-post: lasse@iter8.se
-- Boka visning: https://iter8.se/om-lasse/
 - LinkedIn: https://www.linkedin.com/company/iter-8/

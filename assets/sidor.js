@@ -1,6 +1,5 @@
-/* De riktiga sidorna (Om Lasse, Om oss, exemplen). Cloudflare Web Analytics räknar besöken bara på den
-   skarpa sajten, med samma token som startsidan (CF_TOKEN i assets/site.js); varje sida räknas under sin
-   egen adress. Lokalt laddas ingenting. */
+/* Cloudflare Web Analytics för startsidan och Om oss. Räknar besöken bara på den skarpa sajten
+   (iter8.se); lokalt laddas ingenting. */
 (function () {
   'use strict';
   var CF_TOKEN = '2cfc02183b7247e9aea6776e527540c5';
